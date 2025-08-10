@@ -1,0 +1,33 @@
+import React from 'react'
+import { motion } from 'framer-motion'
+import ThreeSphere from './ThreeSphere'
+
+export default function Hero(){
+  return (
+    <header className="container">
+      <div className="flex justify-between items-center py-6">
+        <div className="text-2xl font-bold">Fabrice Nishimwe</div>
+        <nav className="space-x-4">
+          <a href="#projects" className="text-slate-300">Projects</a>
+          <a href="#blog" className="text-slate-300">Blog</a>
+          <a href="#contact" className="text-slate-300">Contact</a>
+        </nav>
+      </div>
+
+      <div className="grid md:grid-cols-2 gap-8 items-center">
+        <motion.div initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{duration:0.8}} className="space-y-6">
+          <h1 className="text-4xl font-extrabold leading-tight">I’m Fabrice — full-stack dev, AI tinkerer, and 3D web artist</h1>
+          <p className="text-slate-300">I build fast, interactive, and surprising web experiences using React, Three.js, and advanced backend systems.</p>
+          <div className="flex gap-4">
+            <a href="#projects" className="px-5 py-3 rounded-md bg-pink-600 text-white">See my work</a>
+            <a href="#contact" className="px-5 py-3 rounded-md border border-white/10 text-white">Hire me</a>
+          </div>
+        </motion.div>
+
+        <div className="h-80 card">
+          <ThreeSphere />
+        </div>
+      </div>
+    </header>
+  )
+}

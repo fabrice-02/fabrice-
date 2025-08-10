@@ -1,0 +1,12 @@
+import React from 'react'
+
+export default function AdminBanner(){
+  // small banner with link to /admin
+  return (
+    <div className="w-full text-center py-2 bg-slate-900">
+      <div className="container text-sm text-slate-300">
+        Admin? <a className="text-pink-400" href="/admin">Open admin</a>
+      </div>
+    </div>
+  )
+}

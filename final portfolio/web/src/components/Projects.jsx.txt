@@ -1,0 +1,13 @@
+import React from 'react'
+import { motion } from 'framer-motion'
+
+export default function About(){
+  return (
+    <section id="about">
+      <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} className="card">
+        <h2 className="text-2xl font-bold">About Me</h2>
+        <p className="mt-4 text-slate-300">I’m Fabrice Nishimwe from Rwanda — computer science background, many languages learned. I craft modern web apps with an eye for design, performance, and delightful interactions. I also build AI tools and interactive 3D experiences.</p>
+      </motion.div>
+    </section>
+  )
+}

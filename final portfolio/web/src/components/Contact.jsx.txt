@@ -1,0 +1,40 @@
+import React, {useState} from 'react'
+
+export default function Contact(){
+  const [form, setForm] = useState({name:'',email:'',message:''})
+  const [status, setStatus] = useState('')
+
+  const handle = e => setForm({...form,[e.target.name]: e.target.value})
+
+  const submit = async (e) => {
+    e.preventDefault()
+    setStatus('sending')
+    try{
+      const res = await fetch('/api/contact', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify(form)
+      })
+      const data = await res.json()
+      setStatus(data.status || 'sent')
+      setForm({name:'',email:'',message:''})
+    }catch(err){
+      setStatus('error')
+    }
+  }
+
+  return (
+    <section id="contact" className="container">
+      <h2 className="text-3xl font-bold">Contact</h2>
+      <form className="mt-6 card max-w-xl" onSubmit={submit}>
+        <input name="name" required placeholder="Your name" value={form.name} onChange={handle} className="w-full p-3 rounded-md mb-3 bg-transparent border border-white/10" />
+        <input name="email" type="email" required placeholder="Email" value={form.email} onChange={handle} className="w-full p-3 rounded-md mb-3 bg-transparent border border-white/10" />
+        <textarea name="message" required placeholder="Message" value={form.message} onChange={handle} rows="6" className="w-full p-3 rounded-md mb-3 bg-transparent border border-white/10"></textarea>
+        <div className="flex items-center justify-between">
+          <button className="px-6 py-2 bg-pink-600 rounded-md">Send</button>
+          <div className="text-sm text-slate-300">{status}</div>
+        </div>
+      </form>
+    </section>
+  )
+}

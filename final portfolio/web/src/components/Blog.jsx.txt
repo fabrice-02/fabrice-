@@ -1,0 +1,22 @@
+import React, {useEffect, useState} from 'react'
+export default function Blog(){
+  const [posts, setPosts]=useState([])
+  useEffect(()=>{
+    fetch('/api/posts').then(r=> r.ok ? r.json() : Promise.resolve({posts:[]})).then(d=>setPosts(d.posts||[]))
+    // fallback sample if API down
+    setTimeout(()=> setPosts(prev=> prev.length? prev : [{id:'p1',title:'How I built AI Muse', body:'A breakdown of the tool...'},{id:'p2',title:'3D on the web', body:'Three.js tips...'}]),200)
+  },[])
+  return (
+    <section id="blog" className="container">
+      <h2 className="text-3xl font-bold">Blog</h2>
+      <div className="mt-6 space-y-4">
+        {posts.map(p=> (
+          <article key={p.id} className="card">
+            <h3 className="text-xl font-semibold">{p.title}</h3>
+            <p className="mt-2 text-sm">{p.body || p.content}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}
